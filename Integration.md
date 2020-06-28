@@ -56,11 +56,11 @@ ui.PDFoundry.open('PHB');
 ui.PDFoundry.open('DMG', 189);
 
 // You can also open arbitrary URLs as a PDF; These must be an absolute URL
-ui.PDFoundry.openURL('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf');
+ui.PDFoundry.openURL('ABSOLUTE_URL_HERE');
 // As above, you can open a URL as a PDF to a specific page.
-ui.PDFoundry.openURL('https://www.ets.org/Media/Tests/GRE/pdf/gre_research_validity_data.pdf', 2);
+ui.PDFoundry.openURL('ABSOLUTE_URL_HERE', 32);
 ```
-> Be wary of [CORS Policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) and (X-Frame-Options)[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options] when opening PDFs at arbitrary URLs; you won't be able to open all remote PDFs.
+> Be wary of [CORS Policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) and (X-Frame-Options)[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options] when opening PDFs at arbitrary URLs; you won't be able to open the vast majority of remote PDFs.
 
 You might also wish to bind an event handler to an item sheet that opens a source PDF to a specified page when a button is clicked, for example. You can do something like the following.
 
