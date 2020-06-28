@@ -14,6 +14,7 @@ There is relatively little you must do to integrate PDFoundry with your system (
         "pdfoundry-dist/bundle.css"
     ]
 ```
+> Once Foundry supports dependency trees, you will no longer have to manually import PDFoundry.
 
 2. For now you must define one or more PDF Manifests and register them with PDF Foundry.
 - PDF Manifests are used for defining the PDFs supported by the system and allowing the user to specify paths of individual PDF files.
