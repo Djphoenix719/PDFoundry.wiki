@@ -2,9 +2,9 @@
 
 > Note that PDFoundry is still in pre-release status. You are welcome to use it now or contribute to it's completion.
 
-There is relatively little you must do to integrate PDFoundry with your system.
+There is relatively little you must do to integrate PDFoundry with your system (total time to implement is ~15 minutes).
 
-1. Import the `pdfoundry-dist` folder into your system and add a reference to `bundle.js` and `bundle.css`. You can copy paste the below lines at your convience.
+1. Import the `pdfoundry-dist` folder into your system and add a reference to `bundle.js` and `bundle.css`. You can copy paste the below lines at your convenience.
 
 ```json
     "esmodules": [
