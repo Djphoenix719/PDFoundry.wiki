@@ -21,6 +21,8 @@ There is relatively little you must do to integrate PDFoundry with your system.
 
 Defining a manifest is a simple JSON file. You can define multiple manifests, and each will get it's own separate settings menu (found in the settings sidebar). This may be convenient to keep things organized, or you may find it superfluous and decide to use a single manifest.
 
+> Note you don't specify the URL or page offset for a PDF, this is specified by the user.
+
 Here's a sample manifest for the core D&D 5E rule books.
 ```json
 {
@@ -36,7 +38,6 @@ Here's a sample manifest for the core D&D 5E rule books.
     ]
 }
 ```
-Note you don't specify the URL or page offset for a PDF, this is specified by the user.
 
 3. Register the manifest(s) in the `ready` hook. You interact with PDFoundry through `ui.PDFoundry`.
 ```javascript
@@ -56,12 +57,32 @@ ui.PDFoundry.open('DMG', 189);
 
 // You can also open arbitrary URLs as a PDF; These must be an absolute URL
 ui.PDFoundry.openURL('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf');
+// As above, you can open a URL as a PDF to a specific page.
+ui.PDFoundry.openURL('https://www.ets.org/Media/Tests/GRE/pdf/gre_research_validity_data.pdf', 2);
 ```
-or
+> Be wary of [CORS Policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) when opening PDFs at arbitrary URLs.
 
-You might wish to bind an event handler to an item sheet for example, in which case you can do something like the following.
+You might also wish to bind an event handler to an item sheet that opens a source PDF to a specified page when a button is clicked, for example. You can do something like the following.
 
+```javascript
+// PDFoundry source link support
+Hooks.on('renderItemSheet', (app, html) => {
+    // Bind the handler to whatever you what to open the PDF
+    html.find('#open-pdf').on('click', (event) => {
 
+        // Get the value of the field that dictates what pdf to open
+        const sourceVal = html.find('#source-input').val().trim();
 
+        // If the field is empty, don't open the PDF to avoid console errors
+        if (sourceVal === '') {
+            return;
+        }
 
+        // Split the source field into a "book code" and "page number"
+        const [pdfCode, page] = sourceVal.split(' ');
 
+        // Call the API to open the PDF to the requested page
+        ui.PDFoundry.open(pdfCode, page);
+    });
+});
+```
