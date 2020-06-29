@@ -4,7 +4,7 @@ Sadly for a number of reasons, you must manually add PDFoundry to your system. O
 
 A discussion on the need for these features for complete operation of PDFoundry can be found [here](https://github.com/Djphoenix719/PDFoundry/wiki/Why-is-manual-installation-needed%3F).
 
-> This is a one time setup, and future updates of PDFoundry will be as simple as overwriting the `pdfoundry-dist` folder copied in step 1 (unless otherwise noted).
+> ℹ️ This is a one time setup, and future updates of PDFoundry will be as simple as overwriting the `pdfoundry-dist` folder copied in step 1 (unless otherwise noted).
 
 ***
 
@@ -27,7 +27,7 @@ Your `system.json` file should look something like this...
     ],
     ...
 ```
-> I recommend cloning the repository locally, and creating a symbolic link to the `pdfoundry-dist` folder in your system path, so you can easily update by pulling PDFoundry then pushing your system.
+> ℹ️ I recommend cloning the repository locally, and creating a symbolic link to the `pdfoundry-dist` folder in your system path, so you can easily update by pulling PDFoundry then pushing your system.
 
 ## 2. Define one or more PDF Manifests and register them with PDF Foundry.
 > PDF Manifests are used for defining the PDFs supported by the system and allowing the user to specify paths of individual PDF files. PDFs-as-entities will be added in the future, at which point a PDF manifest will not be required, and users will be able to define any number of PDFs they wish, as well as open PDFs without links. See the [roadmap on the development board](https://github.com/Djphoenix719/PDFoundry/projects/1#card-40833364) for a list of planned features.
@@ -55,12 +55,17 @@ There are two supported fields for each PDF element.
 "code" is a UNIQUE short handle used to signify to PDFoundry which PDF should be opened.
 "name" is the long form name used to signify to user's the exact name of the book.
 
-## 3. Register the manifest(s) in the `ready` hook. You interact with PDFoundry through `ui.PDFoundry`.
+## 3. Register the manifest(s) in the `ready` hook
+
+Note that you interact with PDFoundry through `ui.PDFoundry`. The first argument to register should be the name of the folder in the `systems` directory. For example, it is 'd&d5e' for the above manifest.
+
 ```javascript
 Hooks.once('ready', async function () {
-    await ui.PDFoundry.register('YOUR SYSTEM NAME', 'PATH TO YOUR MANIFEST FROM DATA');
-    await ui.PDFoundry.register('YOUR SYSTEM NAME', 'PATH TO ADDITIONAL MANIFEST FROM DATA');
-    await ui.PDFoundry.register('YOUR SYSTEM NAME', 'PATH TO ADDITIONAL MANIFEST FROM DATA');
+    await ui.PDFoundry.register('dnd5e', 'systems/dnd5e/5e-rulebooks.json');
+    await ui.PDFoundry.register('dnd5e', 'systems/dnd5e/5e-adventures.json');
+    await ui.PDFoundry.register('dnd5e', 'systems/dnd5e/5e-unearthed_arcana.json');
+    await ui.PDFoundry.register('dnd5e', 'systems/dnd5e/5e-3rd-party.json');
+    ...
 });
 ```
 
@@ -76,7 +81,7 @@ ui.PDFoundry.openURL('ABSOLUTE_URL_HERE');
 // As above, you can open a URL as a PDF to a specific page.
 ui.PDFoundry.openURL('ABSOLUTE_URL_HERE', 32);
 ```
-> Cross domain URLs are blocked to prevent abuse.
+> ⚠️ **Cross domain URLs are blocked to prevent abuse.**
 
 You might also wish to bind an event handler to an item sheet that opens a source PDF to a specified page when a button is clicked, for example. You can do something like the following.
 
