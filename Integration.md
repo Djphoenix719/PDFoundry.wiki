@@ -1,10 +1,18 @@
 # Integration With A FoundryVTT System
 
-> Note that PDFoundry is still in pre-release status. You are welcome to use it now or contribute to it's completion.
+> Note that PDFoundry is still in pre-release status. You are welcome to use it now or contribute to it's completion. Feedback on all aspects of PDFoundry is greatly appreciated through the issues page.
 
-There is relatively little you must do to integrate PDFoundry with your system (total time to implement is ~15 minutes).
+Sadly for a number of reasons, you must manually add PDFoundry to your system. Once Foundry VTT allows for modules to define data templates and systems to depend on modules, you will no longer be required to manually import PDFoundry.
 
-1. Import the `pdfoundry-dist` folder into your system and add a reference to `bundle.js` and `bundle.css`. You can copy paste the below lines at your convenience.
+A discussion on the need for these features for complete operation of PDFoundry can be found here.
+
+> This is a one time setup, and future updates of PDFoundry will be as simple as overwriting the `pdfoundry-dist` folder copied in step 1.
+
+***
+
+There is relatively little you must do to integrate PDFoundry with your system (total time is about 15 to 20 minutes).
+
+1. Import the `pdfoundry-dist` folder into your system and add a reference to `pdfoundry-dist/bundle.js` and `pdfoundry-dist/bundle.css` to your `system.json`. You can copy paste the below lines at your convenience.
 
 ```json
     "esmodules": [
@@ -14,15 +22,12 @@ There is relatively little you must do to integrate PDFoundry with your system (
         "pdfoundry-dist/bundle.css"
     ]
 ```
-> Once Foundry supports dependency trees, you will no longer have to manually import PDFoundry.
 
 2. For now you must define one or more PDF Manifests and register them with PDF Foundry.
 - PDF Manifests are used for defining the PDFs supported by the system and allowing the user to specify paths of individual PDF files.
 - PDFs-as-items will be added in the future, at which point a PDF manifest will not be required, and users will be able to define any number of PDFs they wish, as well as open PDFs without links. See the [roadmap on the development board](https://github.com/Djphoenix719/PDFoundry/projects/1#card-40833364) for a list of planned features.
 
 Defining a manifest is a simple JSON file. You can define multiple manifests, and each will get it's own separate settings menu (found in the settings sidebar). This may be convenient to keep things organized, or you may find it superfluous and decide to use a single manifest.
-
-> Note you don't specify the URL or page offset for a PDF, this is specified by the user.
 
 Here's a sample manifest for the core D&D 5E rule books.
 ```json
@@ -39,6 +44,11 @@ Here's a sample manifest for the core D&D 5E rule books.
     ]
 }
 ```
+The top level name field determines the name of the manifest that will be shown to the user. The top level id field is used internally to save the user settings, and you may use any UNIQUE id you want.
+
+There are two supported fields for each PDF element.
+"code" is a UNIQUE short handle used to signify to PDFoundry which PDF should be opened.
+"name" is the long form name used to signify to user's the exact name of the book.
 
 3. Register the manifest(s) in the `ready` hook. You interact with PDFoundry through `ui.PDFoundry`.
 ```javascript
@@ -61,7 +71,7 @@ ui.PDFoundry.openURL('ABSOLUTE_URL_HERE');
 // As above, you can open a URL as a PDF to a specific page.
 ui.PDFoundry.openURL('ABSOLUTE_URL_HERE', 32);
 ```
-> Opening by URL is blocked for cross domain URLs to prevent abuse.
+> Cross domain URLs are blocked to prevent abuse.
 
 You might also wish to bind an event handler to an item sheet that opens a source PDF to a specified page when a button is clicked, for example. You can do something like the following.
 
