@@ -57,7 +57,7 @@ There are two supported fields for each PDF element.
 
 ## 3. Register the manifest(s) in the `ready` hook
 
-Note that you interact with PDFoundry through `ui.PDFoundry`. The first argument to register should be the name of the folder in the `systems` directory. For example, it is 'd&d5e' for the above manifest.
+Note that you interact with PDFoundry through `ui.PDFoundry`. The first argument to register should be the name of the folder in the `systems` directory. For example, it is 'dnd5e' for the above manifest.
 
 ```javascript
 Hooks.once('ready', async function () {
