@@ -4,11 +4,11 @@ Sadly for a number of reasons, you must manually add PDFoundry to your system. O
 
 A discussion on the need for these features for complete operation of PDFoundry can be found [here](https://github.com/Djphoenix719/PDFoundry/wiki/Why-is-manual-installation-needed%3F).
 
-> ℹ️ This is a one time setup, and future updates of PDFoundry will be as simple as overwriting the `pdfoundry-dist` folder copied in step 1 (unless otherwise noted).
+> This is a one time setup, and future updates of PDFoundry will be as simple as overwriting the `pdfoundry-dist` folder copied in step 1 **(unless otherwise noted)**.
 
 ***
 
-There is relatively little you must do to integrate PDFoundry with your system (total time is about 15 to 20 minutes).
+There is relatively little you must do to integrate PDFoundry with your system (total time is estimated to be about twenty to thirty minutes).
 
 ## 1. Import the `pdfoundry-dist` folder into your system
 You must also add a reference to `pdfoundry-dist/bundle.js` and `pdfoundry-dist/bundle.css` to your `system.json`.
@@ -27,7 +27,7 @@ Your `system.json` file should look something like this...
     ],
     ...
 ```
-> ℹ️ I recommend cloning the repository locally, and creating a symbolic link to the `pdfoundry-dist` folder in your system path, so you can easily update by pulling PDFoundry then pushing your system.
+> I recommend cloning the repository locally, and creating a symbolic link to the `pdfoundry-dist` folder in your system path, so you can easily update by pulling PDFoundry then pushing your system.
 
 ## 2. Define one or more PDF Manifests and register them with PDFoundry
 > PDF Manifests are used for defining the PDFs supported by the system and allowing the user to specify paths of individual PDF files. PDFs-as-entities will be added in the future, at which point a PDF manifest will not be required, and users will be able to define any number of PDFs they wish, as well as open PDFs without links. See the [roadmap on the development board](https://github.com/Djphoenix719/PDFoundry/projects/1#card-40833364) for a list of planned features.
@@ -37,7 +37,7 @@ Defining a manifest is a simple JSON file. You can define multiple manifests, an
 Here's a sample manifest for the core D&D 5E rule books.
 ```json
 {
-    "name": "D&D 5th Edition",
+    "name": "Core Rulebooks",
     "id": "d&d-5e-core-rulebooks",
     "pdfs": [
         { "name": "Player's Handbook", "code": "PHB" },
