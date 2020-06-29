@@ -10,20 +10,27 @@ A discussion on the need for these features for complete operation of PDFoundry 
 
 There is relatively little you must do to integrate PDFoundry with your system (total time is about 15 to 20 minutes).
 
-1. Import the `pdfoundry-dist` folder into your system and add a reference to `pdfoundry-dist/bundle.js` and `pdfoundry-dist/bundle.css` to your `system.json`. You can copy paste the below lines at your convenience.
+## 1. Import the `pdfoundry-dist` folder into your system
+You must also add a reference to `pdfoundry-dist/bundle.js` and `pdfoundry-dist/bundle.css` to your `system.json`.
 
-```json
+Your `system.json` file should look something like this...
+
+```
+    ...
     "esmodules": [
+        ...,
         "pdfoundry-dist/bundle.js"
     ],
     "styles": [
+        ...,
         "pdfoundry-dist/bundle.css"
-    ]
+    ],
+    ...
 ```
+> I recommend cloning the repository locally, and creating a symbolic link to the `pdfoundry-dist` folder in your system path, so you can easily update by pulling PDFoundry then pushing your system.
 
-2. For now you must define one or more PDF Manifests and register them with PDF Foundry.
-- PDF Manifests are used for defining the PDFs supported by the system and allowing the user to specify paths of individual PDF files.
-- PDFs-as-items will be added in the future, at which point a PDF manifest will not be required, and users will be able to define any number of PDFs they wish, as well as open PDFs without links. See the [roadmap on the development board](https://github.com/Djphoenix719/PDFoundry/projects/1#card-40833364) for a list of planned features.
+## 2. Define one or more PDF Manifests and register them with PDF Foundry.
+> PDF Manifests are used for defining the PDFs supported by the system and allowing the user to specify paths of individual PDF files. PDFs-as-entities will be added in the future, at which point a PDF manifest will not be required, and users will be able to define any number of PDFs they wish, as well as open PDFs without links. See the [roadmap on the development board](https://github.com/Djphoenix719/PDFoundry/projects/1#card-40833364) for a list of planned features.
 
 Defining a manifest is a simple JSON file. You can define multiple manifests, and each will get it's own separate settings menu (found in the settings sidebar). This may be convenient to keep things organized, or you may find it superfluous and decide to use a single manifest.
 
@@ -48,7 +55,7 @@ There are two supported fields for each PDF element.
 "code" is a UNIQUE short handle used to signify to PDFoundry which PDF should be opened.
 "name" is the long form name used to signify to user's the exact name of the book.
 
-3. Register the manifest(s) in the `ready` hook. You interact with PDFoundry through `ui.PDFoundry`.
+## 3. Register the manifest(s) in the `ready` hook. You interact with PDFoundry through `ui.PDFoundry`.
 ```javascript
 Hooks.once('ready', async function () {
     await ui.PDFoundry.register('YOUR SYSTEM NAME', 'PATH TO YOUR MANIFEST FROM DATA');
@@ -57,7 +64,7 @@ Hooks.once('ready', async function () {
 });
 ```
 
-4. Open a PDF.
+## 4. Open a PDF.
 ```javascript
 // Open a PDF to the first page
 ui.PDFoundry.open('PHB');
