@@ -2,7 +2,7 @@
 
 Sadly for a number of reasons, you must manually add PDFoundry to your system. Once Foundry VTT allows for modules to define data templates and systems to depend on modules, you will no longer be required to manually import PDFoundry.
 
-A discussion on the need for these features for complete operation of PDFoundry can be found here.
+A discussion on the need for these features for complete operation of PDFoundry can be found [here](https://github.com/Djphoenix719/PDFoundry/wiki/Why-is-manual-installation-needed%3F).
 
 > This is a one time setup, and future updates of PDFoundry will be as simple as overwriting the `pdfoundry-dist` folder copied in step 1.
 
