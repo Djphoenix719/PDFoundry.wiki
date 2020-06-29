@@ -4,7 +4,7 @@ Sadly for a number of reasons, you must manually add PDFoundry to your system. O
 
 A discussion on the need for these features for complete operation of PDFoundry can be found [here](https://github.com/Djphoenix719/PDFoundry/wiki/Why-is-manual-installation-needed%3F).
 
-> This is a one time setup, and future updates of PDFoundry will be as simple as overwriting the `pdfoundry-dist` folder copied in step 1.
+> This is a one time setup, and future updates of PDFoundry will be as simple as overwriting the `pdfoundry-dist` folder copied in step 1 (unless otherwise noted).
 
 ***
 
