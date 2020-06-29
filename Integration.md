@@ -61,7 +61,7 @@ ui.PDFoundry.openURL('ABSOLUTE_URL_HERE');
 // As above, you can open a URL as a PDF to a specific page.
 ui.PDFoundry.openURL('ABSOLUTE_URL_HERE', 32);
 ```
-> Be wary of [CORS Policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) and [X-Frame-Options](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options) when opening PDFs at arbitrary URLs; you won't be able to open the vast majority of remote PDFs.
+> Opening by URL is blocked for cross domain URLs to prevent abuse.
 
 You might also wish to bind an event handler to an item sheet that opens a source PDF to a specified page when a button is clicked, for example. You can do something like the following.
 
