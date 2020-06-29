@@ -1,2 +1,1 @@
-# Why is manual installation needed?
 Sadly Foundry VTT is still in development, and we don't have all the planned features available yet. Right now, Foundry does not support modules that have data templates, and as such per-pdf permissions are... cumbersome. Additionally, I believe that in modifying a system we should strive to make the modifications appear to be part of the system, and as such any "good" PDF viewer will define PDFs as entities, to give the impression they are a part of the system.
