@@ -40,12 +40,12 @@ Here's a sample manifest.
     "name": "Core Rulebooks",
     "id": "example-core-rulebooks",
     "pdfs": [
-        { "name": "example-1.pdf", "code": "EX1" },
-        { "name": "example-2.pdf", "code": "EX2" },
-        { "name": "example-3.pdf", "code": "EX3" },
-        { "name": "example-4.pdf", "code": "EX4" },
-        { "name": "example-5.pdf", "code": "EX5" },
-        { "name": "example-6.pdf", "code": "EX6" },
+        { "name": "Core Rule Book", "code": "EX1" },
+        { "name": "Creature Manifestorium", "code": "EX2" },
+        { "name": "Moar Classes", "code": "EX3" },
+        { "name": "Guide to Loot", "code": "EX4" },
+        { "name": "Example Five", "code": "EX5" },
+        { "name": "Example Six", "code": "EX6" },
     ]
 }
 ```
