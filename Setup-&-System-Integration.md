@@ -34,18 +34,18 @@ Your `system.json` file should look something like this...
 
 Defining a manifest is a simple JSON file. You can define multiple manifests, and each will get it's own separate settings menu (found in the settings sidebar). This may be convenient to keep things organized, or you may find it superfluous and decide to use a single manifest.
 
-Here's a sample manifest for the core D&D 5E rule books.
+Here's a sample manifest.
 ```json
 {
     "name": "Core Rulebooks",
-    "id": "d&d-5e-core-rulebooks",
+    "id": "example-core-rulebooks",
     "pdfs": [
-        { "name": "Player's Handbook", "code": "PHB" },
-        { "name": "Dungeon Master's Guide", "code": "DMG" },
-        { "name": "Monster Manual", "code": "MM" },
-        { "name": "Volo's Guide to Monsters", "code": "VGM" },
-        { "name": "Xanathar's Guide to Everything", "code": "XGE" },
-        { "name": "Mordenkainen's Tome of Foes", "code": "MTF" },
+        { "name": "example-1.pdf", "code": "EX1" },
+        { "name": "example-2.pdf", "code": "EX2" },
+        { "name": "example-3.pdf", "code": "EX3" },
+        { "name": "example-4.pdf", "code": "EX4" },
+        { "name": "example-5.pdf", "code": "EX5" },
+        { "name": "example-6.pdf", "code": "EX6" },
     ]
 }
 ```
@@ -57,14 +57,12 @@ There are two supported fields for each PDF element.
 
 ## 3. Register the manifest(s) in the `ready` hook
 
-Note that you interact with PDFoundry through `ui.PDFoundry`. The first argument to register should be the name of the folder in the `systems` directory. For example, it is 'dnd5e' for the above manifest.
+Note that you interact with PDFoundry through `ui.PDFoundry`. The first argument to register should be the name of the folder in the `systems` directory. For example, it is 'example_system' for the above manifest.
 
 ```javascript
 Hooks.once('ready', async function () {
-    await ui.PDFoundry.register('dnd5e', 'systems/dnd5e/5e-rulebooks.json');
-    await ui.PDFoundry.register('dnd5e', 'systems/dnd5e/5e-adventures.json');
-    await ui.PDFoundry.register('dnd5e', 'systems/dnd5e/5e-unearthed_arcana.json');
-    await ui.PDFoundry.register('dnd5e', 'systems/dnd5e/5e-3rd-party.json');
+    await ui.PDFoundry.register('example_system', 'systems/example_system/core_rulebooks.json');
+    await ui.PDFoundry.register('example_system', 'systems/example_system/3rd-party.json');
     ...
 });
 ```
@@ -72,9 +70,9 @@ Hooks.once('ready', async function () {
 ## 4. Open a PDF with a single line of code
 ```javascript
 // Open a PDF to the first page
-ui.PDFoundry.open('PHB');
+ui.PDFoundry.open('EX1');
 // Or open a PDF to a specific page
-ui.PDFoundry.open('DMG', 189);
+ui.PDFoundry.open('Ex2', 189);
 
 // You can also open arbitrary URLs as a PDF; These must be an absolute URL
 ui.PDFoundry.openURL('ABSOLUTE_URL_HERE');
