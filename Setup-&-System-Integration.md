@@ -72,7 +72,7 @@ Hooks.once('ready', async function () {
 // Open a PDF to the first page
 ui.PDFoundry.open('EX1');
 // Or open a PDF to a specific page
-ui.PDFoundry.open('Ex2', 189);
+ui.PDFoundry.open('EX2', 189);
 
 // You can also open arbitrary URLs as a PDF; These must be an absolute URL
 ui.PDFoundry.openURL('ABSOLUTE_URL_HERE');
