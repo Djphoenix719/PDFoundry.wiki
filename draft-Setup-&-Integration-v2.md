@@ -15,7 +15,7 @@ There is relatively little you must do to integrate PDFoundry with your system (
 ## 1. Import the `pdfoundry-dist` folder into your system
 You must also add a reference to `pdfoundry-dist/bundle.js` to your `system.json`.
 
-You don't have to register the stylesheet, it get's injected into the page so there's one less thing for you to worry about.
+You don't have to register the stylesheet, it gets injected into the page so there's one less thing for you to worry about.
 
 Your `system.json` file should look something like this...
 
