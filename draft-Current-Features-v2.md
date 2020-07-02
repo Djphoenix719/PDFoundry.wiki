@@ -1,12 +1,17 @@
 The following is a list of features that are currently implemented in PDFoundry.
 
-- PDFs are loaded from the server
-- PDFs are definable by creating a 'PDFoundry_PDF' item
-  - These items have permissions like all other items
-  - These items are exportable and importable like all other items
-- PDFs can be opened to an arbitrary page
-- PDFs cannot be downloaded from the viewer (on purpose)
-- Displayed text is localized (translators needed, submit a pull request with a new translation file please!)
+- (0.1.0) PDFs are loaded from the server
+- (0.1.0) PDFs can be opened to an arbitrary page
+- (0.1.0) PDFs cannot be downloaded from the viewer (on purpose)
+- ~~(0.1.0) PDF locations are definable by the user using a placeholder system~~
+  - Removed in 0.2.0
+
+***
+
+- (0.2.0) PDFs are definable by creating a 'PDFoundry_PDF' item
+  - (0.2.0) These items have permissions like all other items
+  - (0.2.0) These items are exportable and importable like all other items
+- (0.2.0) Displayed text is localized (translators needed!)
 
 A road-map of planned features in roughly the order I plan to get to them [can be found on the development board](https://github.com/Djphoenix719/PDFoundry/projects/1#column-9772243)
 
