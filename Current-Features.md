@@ -17,6 +17,7 @@ If you would like to report a bug, please use the [issue tracker: bug report tem
   - (0.2.0) These items have permissions like all other items
   - (0.2.0) These items are exportable and importable like all other items
 - (0.2.0) Displayed text is localized (translators needed!)
+- (0.2.0) A WIP manual is displayed when a user first loads PDFoundry
 
 ***
 
