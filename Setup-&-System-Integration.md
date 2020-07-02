@@ -1,3 +1,5 @@
+If you already installed version 0.1.0, see the [upgrade guide](https://github.com/Djphoenix719/PDFoundry/wiki/Upgrade-Guide:-0.1.0-to-0.2.0)
+
 > Note that PDFoundry is still in pre-release status. You are welcome to use it now or contribute to it's completion. Feedback on all aspects of PDFoundry is greatly appreciated through the issues page.
 
 Sadly for a number of reasons, you must manually add PDFoundry to your system. Once Foundry VTT allows for modules to define data templates and systems to depend on modules, you will no longer be required to manually import PDFoundry.
@@ -8,10 +10,12 @@ A discussion on the need for these features for complete operation of PDFoundry 
 
 ***
 
-There is relatively little you must do to integrate PDFoundry with your system (total time is estimated to be about twenty to thirty minutes).
+There is relatively little you must do to integrate PDFoundry with your system (total time is estimated to be about 15 minutes). Most 'work' you'll do is copying and pasting!
 
 ## 1. Import the `pdfoundry-dist` folder into your system
-You must also add a reference to `pdfoundry-dist/bundle.js` and `pdfoundry-dist/bundle.css` to your `system.json`.
+You must also add a reference to `pdfoundry-dist/bundle.js` to your `system.json`.
+
+You don't have to register the stylesheet since version 0.2.0, it gets injected into the page (so there's one less thing for you to worry about).
 
 Your `system.json` file should look something like this...
 
@@ -20,50 +24,37 @@ Your `system.json` file should look something like this...
     "esmodules": [
         ...,
         "pdfoundry-dist/bundle.js"
-    ],
-    "styles": [
-        ...,
-        "pdfoundry-dist/bundle.css"
-    ],
+    ]
     ...
 ```
 > I recommend cloning the repository locally, and creating a symbolic link to the `pdfoundry-dist` folder in your system path, so you can easily update by pulling PDFoundry then pushing your system.
 
-## 2. Define one or more PDF Manifests and register them with PDFoundry
-> PDF Manifests are used for defining the PDFs supported by the system and allowing the user to specify paths of individual PDF files. PDFs-as-entities will be added in the future, at which point a PDF manifest will not be required, and users will be able to define any number of PDFs they wish, as well as open PDFs without links. See the [roadmap on the development board](https://github.com/Djphoenix719/PDFoundry/projects/1#column-9772243) for a list of planned features.
-
-Defining a manifest is a simple JSON file. You can define multiple manifests, and each will get it's own separate settings menu (found in the settings sidebar). This may be convenient to keep things organized, or you may find it superfluous and decide to use a single manifest.
-
-Here's a sample manifest.
-```json
+## 2. Add PDFoundry's types to your `template.json`
+```
 {
-    "name": "Core Rulebooks",
-    "id": "example-core-rulebooks",
-    "pdfs": [
-        { "name": "Core Rule Book", "code": "EX1" },
-        { "name": "Creature Manifestorium", "code": "EX2" },
-        { "name": "Moar Classes", "code": "EX3" },
-        { "name": "Guide to Loot", "code": "EX4" },
-        { "name": "Example Five", "code": "EX5" },
-        { "name": "Example Six", "code": "EX6" },
-    ]
+    "Item": {
+        "types": [
+            ...,
+            "PDFoundry_PDF"
+        ],
+        ...,
+        "PDFoundry_PDF": {
+            "url": "",
+            "code": "",
+            "offset": 0,
+            "cache": false
+        }
+    }
 }
 ```
-The top level name field determines the name of the manifest that will be shown to the user. The top level id field is used internally to save the user settings, and you may use any UNIQUE id you want.
 
-There are two supported fields for each PDF element.
-"code" is a UNIQUE short handle used to signify to PDFoundry which PDF should be opened.
-"name" is the long form name used to signify to user's the exact name of the book.
+## 3. Register your system with the API in the `setup` hook
 
-## 3. Register the manifest(s) in the `ready` hook
-
-Note that you interact with PDFoundry through `ui.PDFoundry`. The first argument to register should be the name of the folder in the `systems` directory. For example, it is 'example_system' for the above manifest.
+This is how PDFoundry knows where on the file system that it will exist. Just pass it your system name. For example, if you wanted to setup PDFoundry for the [Simple Worldbuilding System](https://gitlab.com/foundrynet/worldbuilding), you would do the following.
 
 ```javascript
-Hooks.once('ready', async function () {
-    await ui.PDFoundry.register('example_system', 'systems/example_system/core_rulebooks.json');
-    await ui.PDFoundry.register('example_system', 'systems/example_system/3rd-party.json');
-    ...
+Hooks.once('setup', function () {
+    ui.PDfoundry.registerSystem('worldbuilding');
 });
 ```
 
@@ -81,7 +72,7 @@ ui.PDFoundry.openURL('ABSOLUTE_URL_HERE', 32);
 ```
 > ⚠️ **Cross domain URLs are blocked to prevent abuse.**
 
-You might also wish to bind an event handler to an item sheet that opens a source PDF to a specified page when a button is clicked, for example. You can do something like the following.
+You might also wish to bind an event handler to an item sheet that opens a source PDF to a specified page when a button is clicked, for example. This is the primary use case of opening PDFs (users can use the items directory at will with no work on your end). You can do something like the following.
 
 ```javascript
 // PDFoundry source link support
@@ -105,3 +96,6 @@ Hooks.on('renderItemSheet', (app, html) => {
     });
 });
 ```
+
+### Further Reading
+[User Manual](https://github.com/Djphoenix719/PDFoundry/wiki/User-Manual)
