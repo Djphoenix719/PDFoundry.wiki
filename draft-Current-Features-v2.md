@@ -1,5 +1,9 @@
 The following is a list of features that are currently implemented in PDFoundry.
+See also the [road-map](https://github.com/Djphoenix719/PDFoundry/projects/1#column-9772243)
 
+If you would like to request a new feature, please use the [issue tracker: feature request template](https://github.com/Djphoenix719/PDFoundry/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=)
+
+If you would like to report a bug, please use the [issue tracker: bug report template](https://github.com/Djphoenix719/PDFoundry/issues/new?assignees=&labels=bug&template=bug_report.md&title=%5BBUG%5D+)
 ***
 ### Version 0.1.0
 - (0.1.0) PDFs are loaded from the server
@@ -14,7 +18,3 @@ The following is a list of features that are currently implemented in PDFoundry.
   - (0.2.0) These items have permissions like all other items
   - (0.2.0) These items are exportable and importable like all other items
 - (0.2.0) Displayed text is localized (translators needed!)
-
-A road-map of planned features in roughly the order I plan to get to them [can be found on the development board](https://github.com/Djphoenix719/PDFoundry/projects/1#column-9772243)
-
-If you would like to request a new feature, please use the [issue tracker](https://github.com/Djphoenix719/PDFoundry/issues/new?assignees=&labels=enhancement&template=feature_request.md&title=)
