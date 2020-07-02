@@ -15,7 +15,7 @@ There is relatively little you must do to integrate PDFoundry with your system (
 ## 1. Import the `pdfoundry-dist` folder into your system
 You must also add a reference to `pdfoundry-dist/bundle.js` to your `system.json`.
 
-You don't have to register the stylesheet, it gets injected into the page so there's one less thing for you to worry about.
+You don't have to register the stylesheet since version 0.2.0, it gets injected into the page (so there's one less thing for you to worry about).
 
 Your `system.json` file should look something like this...
 
@@ -72,7 +72,7 @@ ui.PDFoundry.openURL('ABSOLUTE_URL_HERE', 32);
 ```
 > ⚠️ **Cross domain URLs are blocked to prevent abuse.**
 
-You might also wish to bind an event handler to an item sheet that opens a source PDF to a specified page when a button is clicked, for example. This is the primary use case of opening PDFs. You can do something like the following.
+You might also wish to bind an event handler to an item sheet that opens a source PDF to a specified page when a button is clicked, for example. This is the primary use case of opening PDFs (users can use the items directory at will with no work on your end). You can do something like the following.
 
 ```javascript
 // PDFoundry source link support
