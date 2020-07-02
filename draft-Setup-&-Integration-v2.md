@@ -50,12 +50,12 @@ Your `system.json` file should look something like this...
 }
 ```
 
-## 3. Register your system with the API in the `ready` hook
+## 3. Register your system with the API in the `setup` hook
 
 This is how PDFoundry knows where on the file system that it will exist. Just pass it your system name. For example, if you wanted to setup PDFoundry for the [Simple Worldbuilding System](https://gitlab.com/foundrynet/worldbuilding), you would do the following.
 
 ```javascript
-Hooks.once('ready', function () {
+Hooks.once('setup', function () {
     ui.PDfoundry.registerSystem('worldbuilding');
 });
 ```
