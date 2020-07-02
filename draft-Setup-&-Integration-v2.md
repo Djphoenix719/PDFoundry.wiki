@@ -13,7 +13,9 @@ A discussion on the need for these features for complete operation of PDFoundry 
 There is relatively little you must do to integrate PDFoundry with your system (total time is estimated to be about twenty to thirty minutes). Most 'work' you'll do is copying and pasting!
 
 ## 1. Import the `pdfoundry-dist` folder into your system
-You must also add a reference to `pdfoundry-dist/bundle.js` and `pdfoundry-dist/bundle.css` to your `system.json`.
+You must also add a reference to `pdfoundry-dist/bundle.js` to your `system.json`.
+
+You don't have to register the stylesheet, it get's injected into the page so there's one less thing for you to worry about.
 
 Your `system.json` file should look something like this...
 
@@ -22,11 +24,7 @@ Your `system.json` file should look something like this...
     "esmodules": [
         ...,
         "pdfoundry-dist/bundle.js"
-    ],
-    "styles": [
-        ...,
-        "pdfoundry-dist/bundle.css"
-    ],
+    ]
     ...
 ```
 > I recommend cloning the repository locally, and creating a symbolic link to the `pdfoundry-dist` folder in your system path, so you can easily update by pulling PDFoundry then pushing your system.
