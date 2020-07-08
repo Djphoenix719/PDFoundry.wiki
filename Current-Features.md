@@ -16,7 +16,7 @@ If you would like to report a bug, please use the [issue tracker: bug report tem
   - (0.3.0) After exceeding the cache size, PDFs will be un-cached in inverse order of most recently accessed (oldest gets removed first).
 - (0.3.0) There is now a button to 'Show to Players' (for the GM) and 'Show to GM' (for the players).
   - (0.3.0) These buttons open the PDF to the page being viewed for their respective players.
-- (0.3.0) There is now [WIP documentation](https://djphoenix719.github.io/PDFoundry/docs/index.html) hosted on GitHub.
+- (0.3.0) There is now [WIP documentation](https://djphoenix719.github.io/PDFoundry/classes/pdfoundryapi.html) hosted on GitHub.
 
 ***
 
