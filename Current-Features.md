@@ -8,7 +8,7 @@ If you would like to report a bug, please use the [issue tracker: bug report tem
 ***
 
 ### Version 0.3.0
-
+INCLUDES BREAKING API CHANGES
 - (0.3.0) The library is now installed with an install script. This cuts the install time down to seconds.
 - (0.3.0) PDFs are now able to be cached. Subsequent loads use the cache instead of re-fetching the PDF.
 - (0.3.0) PDFs can now be pre-loaded by the GM. All online players will download and cache the PDF immediately.
