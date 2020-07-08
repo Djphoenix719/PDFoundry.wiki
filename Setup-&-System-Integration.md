@@ -22,3 +22,5 @@ That's it.
 
 ### Further Reading
 [User Manual](https://github.com/Djphoenix719/PDFoundry/wiki/User-Manual)
+
+[API Documentation](https://djphoenix719.github.io/PDFoundry/classes/pdfoundryapi.html) (for things like source links on item sheets)
