@@ -1,8 +1,0 @@
-# Adding a PDF
-PLACEHOLDER
-
-# Opening PDFs
-PLACEHOLDER
-
-# Permissions
-PLACEHOLDER
