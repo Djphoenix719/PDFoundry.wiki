@@ -18,5 +18,23 @@ That's it.
 
 > **When a new version is released, simply repeat the above steps.**
 
+## More Details
+This is a (rough) guide with more detail if you don't understand the short version above. Hopefully I can make this easier in the future for people with no experience working with terminals.
+
+1. Download and extract the respository
+> [Direct Download Link](https://github.com/Djphoenix719/PDFoundry/archive/master.zip)
+2. Download and install NodeJS
+> [NodeJS Download Page](https://nodejs.org/en/download/)
+3. Copy the `pdfoundry-dist` to the system folder in `<root data path>/systems/<system you wish to install PDFoundry in>`
+4. Open a terminal window
+* On Windows you'll use Command Prompt
+* On Mac/Linux you'll use Terminal
+5. Navigate to the folder where you copied `pdfoundry-dist`
+> Google is full of 'how to use Command Prompt/Terminal tutorial' websites
+6. Run the installer script
+```
+node pdfoundry-dist\scripts\install.js
+```
+
 ### Further Reading
 [API Documentation](https://djphoenix719.github.io/PDFoundry/classes/pdfoundryapi.html) (for things like source links on item sheets)
